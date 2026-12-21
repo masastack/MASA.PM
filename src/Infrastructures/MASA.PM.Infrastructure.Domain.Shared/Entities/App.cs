@@ -31,6 +31,34 @@ public class App : FullAggregateRoot<int, Guid>
     [StringLength(255, MinimumLength = 0, ErrorMessage = "Description length range is [0-255]")]
     public string Description { get; set; } = "";
 
+    /// <summary>
+    /// Source code repository url. Empty means "not configured": the project's value is used.
+    /// </summary>
+    [Comment("RepositoryUrl")]
+    [StringLength(500, MinimumLength = 0, ErrorMessage = "Repository url length range is [0-500]")]
+    public string RepositoryUrl { get; set; } = "";
+
+    /// <summary>
+    /// Source code branch. Empty means "not configured": the project's value is used (project default is main).
+    /// </summary>
+    [Comment("Branch")]
+    [StringLength(100, MinimumLength = 0, ErrorMessage = "Branch length range is [0-100]")]
+    public string Branch { get; set; } = "";
+
+    /// <summary>
+    /// Project name inside the source code repository (e.g. the csproj / folder name in a monorepo)
+    /// </summary>
+    [Comment("SourceProjectName")]
+    [StringLength(200, MinimumLength = 0, ErrorMessage = "Source project name length range is [0-200]")]
+    public string SourceProjectName { get; set; } = "";
+
+    /// <summary>
+    /// Environment name used by the source code (e.g. the appsettings environment)
+    /// </summary>
+    [Comment("SourceEnvironment")]
+    [StringLength(100, MinimumLength = 0, ErrorMessage = "Source environment length range is [0-100]")]
+    public string SourceEnvironment { get; set; } = "";
+
     public List<AppResponsibilityUser>? ResponsibilityUsers { get; set; }
 
     public void SetCreatorAndModifier(Guid userId)

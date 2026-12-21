@@ -33,6 +33,12 @@ namespace MASA.PM.Contracts.Admin.Dto
         [StringLength(255, ErrorMessage = "Project description length must be less than 255")]
         public string Description { get; set; } = "";
 
+        [StringLength(500, ErrorMessage = "Repository url length must be less than 500")]
+        public string RepositoryUrl { get; set; } = "";
+
+        [StringLength(100, ErrorMessage = "Branch length must be less than 100")]
+        public string Branch { get; set; } = "main";
+
         [Required]
         public string EnvironmentName { get; set; } = "";
     }

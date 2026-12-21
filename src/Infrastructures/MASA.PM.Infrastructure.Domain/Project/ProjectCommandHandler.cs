@@ -21,6 +21,8 @@ public class ProjectCommandHandler
             LabelCode = command.ProjectModel.LabelCode,
             Name = command.ProjectModel.Name,
             Description = command.ProjectModel.Description,
+            RepositoryUrl = command.ProjectModel.RepositoryUrl?.Trim() ?? "",
+            Branch = NormalizeBranch(command.ProjectModel.Branch)
         };
         var newProject = await _projectRepository.AddAsync(project);
 
@@ -42,6 +44,8 @@ public class ProjectCommandHandler
         project.LabelCode = command.ProjectModel.LabelCode;
         project.Name = command.ProjectModel.Name;
         project.Description = command.ProjectModel.Description;
+        project.RepositoryUrl = command.ProjectModel.RepositoryUrl?.Trim() ?? "";
+        project.Branch = NormalizeBranch(command.ProjectModel.Branch);
 
         await _projectRepository.UpdateAsync(project);
 
@@ -85,6 +89,12 @@ public class ProjectCommandHandler
 
         await _projectRepository.RemoveProjectEnvironemtTeamsAsync(command.ProjectId);
     }
+
+    /// <summary>
+    /// 分支为空时回落为默认分支 main
+    /// </summary>
+    private static string NormalizeBranch(string? branch)
+        => string.IsNullOrWhiteSpace(branch) ? Shared.Entities.Project.DefaultBranch : branch.Trim();
 
     private async Task AddProjectTeams(int projectId,AddProjectDto projectModel)
     {

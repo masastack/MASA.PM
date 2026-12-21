@@ -31,7 +31,11 @@ internal class AppCommandHandler
             Type = appModel.Type,
             ServiceType = appModel.ServiceType,
             Identity = appModel.Identity,
-            Description = appModel.Description
+            Description = appModel.Description,
+            RepositoryUrl = appModel.RepositoryUrl?.Trim() ?? "",
+            Branch = appModel.Branch?.Trim() ?? "",
+            SourceProjectName = appModel.SourceProjectName?.Trim() ?? "",
+            SourceEnvironment = appModel.SourceEnvironment?.Trim() ?? ""
         };
         app.ResponsibilityUsers = appModel.ResponsibilityUsers.Select(u => new AppResponsibilityUser
         {
@@ -72,7 +76,11 @@ internal class AppCommandHandler
         }
 
         appEntity.Name = appModel.Name;
-        appEntity.Description = appModel.Description; 
+        appEntity.Description = appModel.Description;
+        appEntity.RepositoryUrl = appModel.RepositoryUrl?.Trim() ?? "";
+        appEntity.Branch = appModel.Branch?.Trim() ?? "";
+        appEntity.SourceProjectName = appModel.SourceProjectName?.Trim() ?? "";
+        appEntity.SourceEnvironment = appModel.SourceEnvironment?.Trim() ?? "";
         await _appRepository.UpdateAsync(appEntity,appModel.ResponsibilityUsers);
 
         var envClusterProjectApps = await _appRepository.GetEnvironmentClusterProjectAppsByAppId(appModel.Id);
@@ -99,4 +107,5 @@ internal class AppCommandHandler
     {
         await _appRepository.RemoveAsync(command.AppId);
     }
+
 }

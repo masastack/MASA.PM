@@ -23,6 +23,22 @@ public class Project : FullAggregateRoot<int, Guid>
     [StringLength(255, MinimumLength = 0, ErrorMessage = "Description length range is [0-255]")]
     public string Description { get; set; } = "";
 
+    /// <summary>
+    /// Source code repository url, apps under this project use it when they have no repository configured
+    /// </summary>
+    [Comment("RepositoryUrl")]
+    [StringLength(500, MinimumLength = 0, ErrorMessage = "Repository url length range is [0-500]")]
+    public string RepositoryUrl { get; set; } = "";
+
+    /// <summary>
+    /// Source code branch, default main
+    /// </summary>
+    [Comment("Branch")]
+    [StringLength(100, MinimumLength = 0, ErrorMessage = "Branch length range is [0-100]")]
+    public string Branch { get; set; } = DefaultBranch;
+
+    public const string DefaultBranch = "main";
+
     public void SetCreatorAndModifier(Guid userId)
     {
         Creator = userId;

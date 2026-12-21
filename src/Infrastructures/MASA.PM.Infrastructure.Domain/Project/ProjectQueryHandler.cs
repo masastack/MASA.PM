@@ -31,6 +31,8 @@ public class ProjectQueryHandler
             LabelCode = projectEntity.LabelCode,
             Name = projectEntity.Name,
             Description = projectEntity.Description,
+            RepositoryUrl = projectEntity.RepositoryUrl,
+            Branch = projectEntity.Branch,
             EnvironmentProjectTeams = projectTeams.GroupBy(c => new { c.EnvironmentName, c.ProjectId }).Select(c => new EnvironmentProjectTeamDto
             {
                 EnvironmentName = c.Key.EnvironmentName,
@@ -57,6 +59,8 @@ public class ProjectQueryHandler
             LabelCode = projectEntity.LabelCode,
             Name = projectEntity.Name,
             Description = projectEntity.Description,
+            RepositoryUrl = projectEntity.RepositoryUrl,
+            Branch = projectEntity.Branch,
             EnvironmentProjectTeams = projectTeams.GroupBy(p => new { p.EnvironmentName, p.ProjectId }).Select(c => new EnvironmentProjectTeamDto
             {
                 EnvironmentName = c.Key.EnvironmentName,
