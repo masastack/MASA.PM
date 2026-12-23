@@ -17,7 +17,7 @@ namespace MASA.PM.Infrastructure.EFCore.PostgreSql.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.29")
+                .HasAnnotation("ProductVersion", "8.0.34")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -29,6 +29,12 @@ namespace MASA.PM.Infrastructure.EFCore.PostgreSql.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Branch")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasComment("Branch");
 
                     b.Property<DateTime>("CreationTime")
                         .HasColumnType("timestamp with time zone");
@@ -65,9 +71,27 @@ namespace MASA.PM.Infrastructure.EFCore.PostgreSql.Migrations
                         .HasColumnType("varchar(100)")
                         .HasComment("Name");
 
+                    b.Property<string>("RepositoryUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)")
+                        .HasComment("RepositoryUrl");
+
                     b.Property<short>("ServiceType")
                         .HasColumnType("smallint")
                         .HasComment("ServiceType");
+
+                    b.Property<string>("SourceEnvironment")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasComment("SourceEnvironment");
+
+                    b.Property<string>("SourceProjectName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)")
+                        .HasComment("SourceProjectName");
 
                     b.Property<short>("Type")
                         .HasColumnType("smallint")
@@ -302,6 +326,12 @@ namespace MASA.PM.Infrastructure.EFCore.PostgreSql.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Branch")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasComment("Branch");
+
                     b.Property<DateTime>("CreationTime")
                         .HasColumnType("timestamp with time zone");
 
@@ -341,6 +371,12 @@ namespace MASA.PM.Infrastructure.EFCore.PostgreSql.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasComment("Name");
+
+                    b.Property<string>("RepositoryUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasComment("RepositoryUrl");
 
                     b.HasKey("Id");
 

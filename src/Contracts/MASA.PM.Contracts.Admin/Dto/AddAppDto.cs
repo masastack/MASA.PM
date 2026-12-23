@@ -33,6 +33,21 @@ namespace MASA.PM.Contracts.Admin.Dto
         [StringLength(255, ErrorMessage = "App description length must be less than 255")]
         public string Description { get; set; } = "";
 
+        [StringLength(500, ErrorMessage = "Repository url length must be less than 500")]
+        public string RepositoryUrl { get; set; } = "";
+
+        /// <summary>
+        /// Empty means "not configured": the project's value is used
+        /// </summary>
+        [StringLength(100, ErrorMessage = "Branch length must be less than 100")]
+        public string Branch { get; set; } = "";
+
+        [StringLength(200, ErrorMessage = "Source project name length must be less than 200")]
+        public string SourceProjectName { get; set; } = "";
+
+        [StringLength(100, ErrorMessage = "Source environment length must be less than 100")]
+        public string SourceEnvironment { get; set; } = "";
+
         public List<Guid> ResponsibilityUsers { get; set; } = new();
     }
 

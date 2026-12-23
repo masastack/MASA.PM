@@ -15,6 +15,10 @@ namespace MASA.PM.Contracts.Admin.Dto
 
         public string Description { get; set; } = "";
 
+        public string RepositoryUrl { get; set; } = "";
+
+        public string Branch { get; set; } = "main";
+
         public List<EnvironmentProjectTeamDto> EnvironmentProjectTeams { get; set; } = [];
 
         public List<int> EnvironmentClusterIds { get; set; } = [];

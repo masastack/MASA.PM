@@ -23,6 +23,30 @@ namespace MASA.PM.Contracts.Admin.Dto
 
         public string SwaggerUrl { get; set; } = "";
 
+        /// <summary>
+        /// Effective repository url: the app's own value, or the project's when the app has none
+        /// </summary>
+        public string RepositoryUrl { get; set; } = "";
+
+        /// <summary>
+        /// Effective branch: the app's own value, or the project's when the app has none
+        /// </summary>
+        public string Branch { get; set; } = "";
+
+        /// <summary>
+        /// True when the app has no repository url configured and <see cref="RepositoryUrl"/> comes from the project
+        /// </summary>
+        public bool RepositoryUrlInherited { get; set; }
+
+        /// <summary>
+        /// True when the app has no branch configured and <see cref="Branch"/> comes from the project
+        /// </summary>
+        public bool BranchInherited { get; set; }
+
+        public string SourceProjectName { get; set; } = "";
+
+        public string SourceEnvironment { get; set; } = "";
+
         public List<Guid>? ResponsibilityUserIds { get; set; } = new();
 
         public List<EnvironmentClusterDto> EnvironmentClusters { get; set; } = new();
