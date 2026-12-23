@@ -3,19 +3,9 @@
 
 namespace MASA.PM.Infrastructure.EFCore.PostgreSql.EntityConfigurations;
 
-internal class AppConfigEntityTypeConfiguration : IEntityTypeConfiguration<App>
+internal class AppConfigEntityTypeConfiguration : AppEntityTypeConfigurationBase
 {
-    public void Configure(EntityTypeBuilder<App> builder)
-    {
-        builder.Property(m => m.Name).HasColumnType("varchar(100)");
-        builder.Property(m => m.Identity).HasColumnType("varchar(100)");
-        builder.Property(m => m.Type).HasColumnType("smallint");
-        builder.Property(m => m.ServiceType).HasColumnType("smallint");
-        builder.Property(m => m.Description).HasColumnType("varchar(255)");
-        builder.Property(m => m.RepositoryUrl).HasColumnType("varchar(500)");
-        builder.Property(m => m.Branch).HasColumnType("varchar(100)");
-        builder.Property(m => m.SourceProjectName).HasColumnType("varchar(200)");
-        builder.Property(m => m.SourceEnvironment).HasColumnType("varchar(100)");
-        builder.Property(m => m.ModificationTime).HasDefaultValueSql("now()");
-    }
+    protected override string Varchar(int maxLength) => $"varchar({maxLength})";
+    protected override string SmallIntType => "smallint";
+    protected override string TimestampDefaultSql => "now()";
 }

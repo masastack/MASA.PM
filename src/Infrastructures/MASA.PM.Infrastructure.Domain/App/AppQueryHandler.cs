@@ -18,24 +18,7 @@ internal class AppQueryHandler
     public async Task GetAppAsync(AppQuery query)
     {
         var app = await _appRepository.GetAsync(query.AppId);
-        query.Result = new AppDto
-        {
-            Name = app.Name,
-            Description = app.Description,
-            RepositoryUrl = app.RepositoryUrl,
-            Branch = app.Branch,
-            SourceProjectName = app.SourceProjectName,
-            SourceEnvironment = app.SourceEnvironment,
-            Id = app.Id,
-            Identity = app.Identity,
-            Type = app.Type,
-            ServiceType = app.ServiceType,
-            Creator = app.Creator,
-            CreationTime = app.CreationTime,
-            ModificationTime = app.ModificationTime,
-            Modifier = app.Modifier,
-            ResponsibilityUserIds = app.ResponsibilityUsers?.Select(m => m.UserId).ToList()
-        };
+        query.Result = MapToDto(app);
 
         List<(EnvironmentClusterProjectApp EnvironmentClusterProjectApp,
             int ProjectId,
@@ -63,24 +46,7 @@ internal class AppQueryHandler
     public async Task GetAppAsync(AppByIdentityQuery query)
     {
         var app = await _appRepository.GetByIdenityAsync(query.identity);
-        query.Result = new AppDto
-        {
-            Name = app.Name,
-            Description = app.Description,
-            RepositoryUrl = app.RepositoryUrl,
-            Branch = app.Branch,
-            SourceProjectName = app.SourceProjectName,
-            SourceEnvironment = app.SourceEnvironment,
-            Id = app.Id,
-            Identity = app.Identity,
-            Type = app.Type,
-            ServiceType = app.ServiceType,
-            Creator = app.Creator,
-            CreationTime = app.CreationTime,
-            ModificationTime = app.ModificationTime,
-            Modifier = app.Modifier,
-            ResponsibilityUserIds = app.ResponsibilityUsers?.Select(m => m.UserId).ToList()
-        };
+        query.Result = MapToDto(app);
 
         var appProjectEnvClusters = await _appRepository.GetEnvironmentAndClusterNamesByAppIds(new List<int>() { app.Id });
         await ApplyProjectRepositoryAsync(new[] { (query.Result, PickProjectId(appProjectEnvClusters.Select(c => c.ProjectId))) });
@@ -123,25 +89,11 @@ internal class AppQueryHandler
                     environmentCluster => environmentCluster.Key.AppId,
                     (app, environmentClusters) => new { app, environmentClusters });
 
-            query.Result = result.Select(appEnvironmentCluster => new AppDto
+            query.Result = result.Select(appEnvironmentCluster =>
             {
-                ProjectId = appEnvironmentCluster.environmentClusters.Key.ProjectId,
-                Name = appEnvironmentCluster.app.Name,
-                Description = appEnvironmentCluster.app.Description,
-                RepositoryUrl = appEnvironmentCluster.app.RepositoryUrl,
-                Branch = appEnvironmentCluster.app.Branch,
-                SourceProjectName = appEnvironmentCluster.app.SourceProjectName,
-                SourceEnvironment = appEnvironmentCluster.app.SourceEnvironment,
-                Id = appEnvironmentCluster.app.Id,
-                Identity = appEnvironmentCluster.app.Identity,
-                Type = appEnvironmentCluster.app.Type,
-                ServiceType = appEnvironmentCluster.app.ServiceType,
-                Creator = appEnvironmentCluster.app.Creator,
-                CreationTime = appEnvironmentCluster.app.CreationTime,
-                ModificationTime = appEnvironmentCluster.app.ModificationTime,
-                Modifier = appEnvironmentCluster.app.Modifier,
-                ResponsibilityUserIds = appEnvironmentCluster.app.ResponsibilityUsers?.Select(r => r.UserId).ToList(),
-                EnvironmentClusters = appEnvironmentCluster.environmentClusters.Select(envCluster => new EnvironmentClusterDto
+                var dto = MapToDto(appEnvironmentCluster.app);
+                dto.ProjectId = appEnvironmentCluster.environmentClusters.Key.ProjectId;
+                dto.EnvironmentClusters = appEnvironmentCluster.environmentClusters.Select(envCluster => new EnvironmentClusterDto
                 {
                     Id = envCluster.EnvironmentCluster.Id,
                     EnvironmentName = envCluster.EnvironmentCluster.EnvironmentName,
@@ -149,7 +101,8 @@ internal class AppQueryHandler
                     ClusterName = envCluster.EnvironmentCluster.ClusterName,
                     AppURL = envCluster.EnvironmentCluster.AppURL,
                     AppSwaggerURL = envCluster.EnvironmentCluster.AppSwaggerURL
-                }).ToList()
+                }).ToList();
+                return dto;
             }).OrderByDescending(app => app.ModificationTime)
             .ToList();
 
@@ -158,21 +111,6 @@ internal class AppQueryHandler
         else
         {
             List<Shared.Entities.App> apps = await _appRepository.GetListAsync();
-            //query.Result = apps.Select(app => new AppDto
-            //{
-            //    Name = app.Name,
-            //    Description = app.Description,
-            //    Id = app.Id,
-            //    Identity = app.Identity,
-            //    Type = app.Type,
-            //    ServiceType = app.ServiceType,
-            //    Creator = app.Creator,
-            //    CreationTime = app.CreationTime,
-            //    ModificationTime = app.ModificationTime,
-            //    Modifier = app.Modifier,
-            //    ResponsibilityUserIds = app.ResponsibilityUsers?.Select(x => x.UserId).ToList()
-            //}).OrderByDescending(app => app.ModificationTime)
-            //.ToList();
 
             List<(EnvironmentClusterProjectApp EnvironmentClusterProjectApp,
                   int ProjectId,
@@ -205,25 +143,11 @@ internal class AppQueryHandler
                     environmentCluster => environmentCluster.Key.AppId,
                     (app, environmentClusters) => new { app, environmentClusters });
 
-            query.Result = result.Select(appEnvironmentCluster => new AppDto
+            query.Result = result.Select(appEnvironmentCluster =>
             {
-                ProjectId = appEnvironmentCluster.environmentClusters.Key.ProjectId,
-                Name = appEnvironmentCluster.app.Name,
-                Description = appEnvironmentCluster.app.Description,
-                RepositoryUrl = appEnvironmentCluster.app.RepositoryUrl,
-                Branch = appEnvironmentCluster.app.Branch,
-                SourceProjectName = appEnvironmentCluster.app.SourceProjectName,
-                SourceEnvironment = appEnvironmentCluster.app.SourceEnvironment,
-                Id = appEnvironmentCluster.app.Id,
-                Identity = appEnvironmentCluster.app.Identity,
-                Type = appEnvironmentCluster.app.Type,
-                ServiceType = appEnvironmentCluster.app.ServiceType,
-                Creator = appEnvironmentCluster.app.Creator,
-                CreationTime = appEnvironmentCluster.app.CreationTime,
-                ModificationTime = appEnvironmentCluster.app.ModificationTime,
-                Modifier = appEnvironmentCluster.app.Modifier,
-                ResponsibilityUserIds = appEnvironmentCluster.app.ResponsibilityUsers?.Select(x => x.UserId).ToList(),
-                EnvironmentClusters = appEnvironmentCluster.environmentClusters.Select(envCluster => new EnvironmentClusterDto
+                var dto = MapToDto(appEnvironmentCluster.app);
+                dto.ProjectId = appEnvironmentCluster.environmentClusters.Key.ProjectId;
+                dto.EnvironmentClusters = appEnvironmentCluster.environmentClusters.Select(envCluster => new EnvironmentClusterDto
                 {
                     Id = envCluster.EnvironmentCluster.Id,
                     EnvironmentName = envCluster.EnvironmentCluster.EnvironmentName,
@@ -231,7 +155,8 @@ internal class AppQueryHandler
                     ClusterName = envCluster.EnvironmentCluster.ClusterName,
                     AppURL = envCluster.EnvironmentCluster.AppURL,
                     AppSwaggerURL = envCluster.EnvironmentCluster.AppSwaggerURL
-                }).ToList()
+                }).ToList();
+                return dto;
             }).OrderByDescending(app => app.ModificationTime)
             .ToList();
 
@@ -243,24 +168,7 @@ internal class AppQueryHandler
     public async Task GetAppAsync(AppByTypesQuery query)
     {
         var app = await _appRepository.GetByAppTypesAsync(query.AppTypes.ToList());
-        query.Result = app.Select(app => new AppDto
-        {
-            Name = app.Name,
-            Description = app.Description,
-            RepositoryUrl = app.RepositoryUrl,
-            Branch = app.Branch,
-            SourceProjectName = app.SourceProjectName,
-            SourceEnvironment = app.SourceEnvironment,
-            Id = app.Id,
-            Identity = app.Identity,
-            Type = app.Type,
-            ServiceType = app.ServiceType,
-            Creator = app.Creator,
-            CreationTime = app.CreationTime,
-            ModificationTime = app.ModificationTime,
-            Modifier = app.Modifier,
-            ResponsibilityUserIds = app.ResponsibilityUsers?.Select(m => m.UserId).ToList()
-        }).ToList();
+        query.Result = app.Select(MapToDto).ToList();
 
         var appProjectEnvClusters = await _appRepository.GetEnvironmentAndClusterNamesByAppIds(query.Result.Select(a => a.Id));
         var projectIdsByApp = appProjectEnvClusters
@@ -268,6 +176,28 @@ internal class AppQueryHandler
             .ToDictionary(g => g.Key, g => PickProjectId(g.Select(c => c.ProjectId)));
         await ApplyProjectRepositoryAsync(query.Result.Select(a => (a, projectIdsByApp.GetValueOrDefault(a.Id))).ToList());
     }
+
+    /// <summary>
+    /// 将 App 实体映射为 AppDto（不含 ProjectId 和 EnvironmentClusters，由调用方按需填充）。
+    /// </summary>
+    private static AppDto MapToDto(Shared.Entities.App app) => new()
+    {
+        Name = app.Name,
+        Description = app.Description,
+        RepositoryUrl = app.RepositoryUrl,
+        Branch = app.Branch,
+        SourceProjectName = app.SourceProjectName,
+        SourceEnvironment = app.SourceEnvironment,
+        Id = app.Id,
+        Identity = app.Identity,
+        Type = app.Type,
+        ServiceType = app.ServiceType,
+        Creator = app.Creator,
+        CreationTime = app.CreationTime,
+        ModificationTime = app.ModificationTime,
+        Modifier = app.Modifier,
+        ResponsibilityUserIds = app.ResponsibilityUsers?.Select(m => m.UserId).ToList()
+    };
 
     /// <summary>
     /// 一个应用可能关联多个项目（单个应用查询时无法确定是哪个），取 Id 最小的项目；没有关联则返回 0
