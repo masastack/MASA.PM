@@ -27,10 +27,6 @@ MasaOpenIdConnectOptions masaOpenIdConnectOptions = new MasaOpenIdConnectOptions
 };
 
 string pmServiceAddress = masaStackConfig.GetPmServiceDomain();
-if (builder.Environment.IsDevelopment())
-{
-    pmServiceAddress = "http://localhost:19401";
-}
 
 IdentityModelEventSource.ShowPII = true;
 builder.Services.AddMasaOpenIdConnect(masaOpenIdConnectOptions);
